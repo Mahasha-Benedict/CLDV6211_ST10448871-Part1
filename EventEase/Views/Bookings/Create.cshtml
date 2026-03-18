@@ -1,0 +1,43 @@
+﻿@model EventEase.Models.Booking
+
+<h2 class="mb-4">Create Booking</h2>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+
+
+<form asp-action="Create" method="post">
+
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label>Select Venue</label>
+        <select name="VenueId" class="form-control">
+            <option value="">-- Select Venue --</option>
+            @foreach (var v in ViewBag.VenueId)
+            {
+                <option value="@v.Value">@v.Text</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Select Event</label>
+        <select name="EventId" class="form-control">
+            <option value="">-- Select Event --</option>
+            @foreach (var e in ViewBag.EventId)
+            {
+                <option value="@e.Value">@e.Text</option>
+            }
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Book</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+
+</form>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

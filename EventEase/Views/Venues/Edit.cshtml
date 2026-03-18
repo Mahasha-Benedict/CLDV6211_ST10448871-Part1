@@ -1,0 +1,19 @@
+﻿@model EventEase.Models.Venue
+
+<h2>Create Venue</h2>
+
+<form asp-action="Create">
+    <label>Name</label>
+    <input asp-for="Name" />
+
+    <label>Location</label>
+    <input asp-for="Location" />
+
+    <label>Capacity</label>
+    <input asp-for="Capacity" />
+
+    <input type="hidden" asp-for="VenueId" />
+
+    <button type="submit">Save</button>
+</form>
+

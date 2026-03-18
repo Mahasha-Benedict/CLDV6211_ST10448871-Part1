@@ -1,0 +1,24 @@
+﻿@model IEnumerable<EventEase.Models.Booking>
+
+<h2 class="mb-4">Bookings</h2>
+
+<a asp-action="Create" class="btn btn-success mb-3">+ New Booking</a>
+
+<table class="table table-striped table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Venue</th>
+            <th>Event</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Venue.Name</td>
+                <td>@item.Event.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>
